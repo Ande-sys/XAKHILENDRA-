@@ -1,0 +1,12 @@
+{
+  "firestore": {
+    "database": "ai-studio-android-xakhilen-04b02d8f-482c-43f6-9bf5-17f64ccb5ec0",
+    "rules": "firestore.rules"
+  },
+  "emulators": {
+    "firestore": {
+      "host": "127.0.0.1",
+      "port": 8085
+    }
+  }
+}

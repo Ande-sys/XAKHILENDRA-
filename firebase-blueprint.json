@@ -1,0 +1,145 @@
+{
+  "entities": {
+    "UserAccount": {
+      "description": "Private paper-trading account state, virtual funds, holdings, watchlists, alerts, and preferences owned by a single authenticated trader.",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "avatarInitial": { "type": "string" },
+        "email": { "type": "string" },
+        "funds": { "type": "number" },
+        "realisedPnl": { "type": "number" },
+        "themeMode": { "type": "string" },
+        "dataSourceMode": { "type": "string" },
+        "leaderboardOptIn": { "type": "boolean" },
+        "blockedUserIds": { "type": "array", "items": { "type": "string" } },
+        "favorites": { "type": "array", "items": { "type": "string" } },
+        "watchlistsJson": { "type": "string" },
+        "positionsJson": { "type": "string" },
+        "drawingsJson": { "type": "string" },
+        "alertsJson": { "type": "string" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["uid", "displayName", "funds", "updatedAt"]
+    },
+    "OrderRecord": {
+      "description": "Paper-trading order and journal record stored under the owner's private subcollection.",
+      "properties": {
+        "orderId": { "type": "string" },
+        "symbol": { "type": "string" },
+        "side": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "price": { "type": "number" },
+        "orderType": { "type": "string" },
+        "productType": { "type": "string" },
+        "status": { "type": "string" },
+        "charges": { "type": "number" },
+        "realisedPnl": { "type": "number" },
+        "reasonTag": { "type": "string" },
+        "emotionTag": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["orderId", "symbol", "side", "quantity", "price", "orderType", "productType", "status", "createdAt"]
+    },
+    "PublicProfile": {
+      "description": "Publicly visible non-PII trader identity and online presence for Chat and DMs.",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "avatarInitial": { "type": "string" },
+        "online": { "type": "boolean" },
+        "lastSeenAt": { "type": "timestamp" }
+      },
+      "required": ["uid", "displayName", "avatarInitial", "online", "lastSeenAt"]
+    },
+    "ChatRoom": {
+      "description": "Global Market Talk, auto-created per-stock rooms (#RELIANCE), or 1-to-1 direct messages.",
+      "properties": {
+        "roomId": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "symbol": { "type": "string" },
+        "participants": { "type": "array", "items": { "type": "string" } },
+        "lastMessage": { "type": "string" },
+        "lastMessageAt": { "type": "timestamp" },
+        "typingUsers": { "type": "map" }
+      },
+      "required": ["roomId", "name", "type", "lastMessageAt"]
+    },
+    "ChatMessage": {
+      "description": "Message inside a chat room supporting replies, emoji reactions, shared practice trades, and read receipts.",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderInitial": { "type": "string" },
+        "text": { "type": "string" },
+        "replyToId": { "type": "string" },
+        "replyToSnippet": { "type": "string" },
+        "tradeCardJson": { "type": "string" },
+        "reactions": { "type": "map" },
+        "readBy": { "type": "array", "items": { "type": "string" } },
+        "edited": { "type": "boolean" },
+        "deleted": { "type": "boolean" },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["senderId", "senderName", "senderInitial", "text", "edited", "deleted", "createdAt"]
+    },
+    "ChatReport": {
+      "description": "Moderation report submitted by a signed-in user for spam or abuse.",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "reportedUserId": { "type": "string" },
+        "roomId": { "type": "string" },
+        "messageId": { "type": "string" },
+        "reason": { "type": "string" },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["reporterId", "reportedUserId", "roomId", "reason", "createdAt"]
+    },
+    "LeaderboardEntry": {
+      "description": "Opt-in weekly paper-trading return snapshot for community leaderboard.",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "avatarInitial": { "type": "string" },
+        "returnPct": { "type": "number" },
+        "winRate": { "type": "number" },
+        "totalTrades": { "type": "integer" },
+        "weekId": { "type": "string" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["uid", "displayName", "avatarInitial", "returnPct", "winRate", "totalTrades", "weekId", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserAccount",
+      "description": "Private paper-trading account owned by userId"
+    },
+    "/users/{userId}/orders/{orderId}": {
+      "schema": "OrderRecord",
+      "description": "Private order & journal history owned by userId"
+    },
+    "/publicProfiles/{userId}": {
+      "schema": "PublicProfile",
+      "description": "Public trader display name, avatar initial, and online presence"
+    },
+    "/chatRooms/{roomId}": {
+      "schema": "ChatRoom",
+      "description": "Global, per-stock, and DM chat rooms"
+    },
+    "/chatRooms/{roomId}/messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Messages within a chat room"
+    },
+    "/chatReports/{reportId}": {
+      "schema": "ChatReport",
+      "description": "Abuse and spam moderation reports"
+    },
+    "/leaderboard/{userId}": {
+      "schema": "LeaderboardEntry",
+      "description": "Opt-in weekly paper-trading leaderboard entries"
+    }
+  }
+}

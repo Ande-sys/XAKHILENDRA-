@@ -1,0 +1,6 @@
+{
+  "name": "X Trading",
+  "description": "XAKHILENDRA Pro paper-trading simulator with NSE candlestick charts, technical indicators, real-time Firebase chat rooms, multi-provider market data with safe fallback, and streaming Gemini AI assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

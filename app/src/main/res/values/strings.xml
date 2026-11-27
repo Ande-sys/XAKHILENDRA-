@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">X Trading</string>
+    <string name="brand_name">XAKHILENDRA</string>
+    <string name="brand_tagline">TRADE SMART. GROW FASTER.</string>
+    <string name="paper_disclaimer">Paper trading · Not investment advice</string>
+    <string name="educational_disclaimer">Educational simulator. Not SEBI-registered investment advice. No real money involved.</string>
+    <string name="chat_disclaimer">Chats are for learning. Not investment advice.</string>
+    <string name="reconnecting_banner">Offline · Reconnecting… Messages &amp; trades queued</string>
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="signing_in">Signing in…</string>
+    <string name="sign_out">Sign out</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_theme_toggle">Toggle light or dark theme</string>
+    <string name="cd_profile">Open trader profile and settings</string>
+    <string name="cd_ask_ai">Open Ask AI trading assistant</string>
+    <string name="cd_favorite">Toggle favourite stock</string>
+    <string name="cd_send_message">Send chat message</string>
+    <string name="cd_share_trade">Share a practice trade card</string>
+</resources>
